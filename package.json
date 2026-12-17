@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "seed:demo": "tsx scripts/seed-demo.ts"
+    "seed:demo": "tsx scripts/seed-demo.ts",
+    "setup:admin": "tsx scripts/setup-admin.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
