@@ -4,6 +4,7 @@ import { z } from "zod";
 import { connectToDatabase } from "@/lib/mongodb";
 import { isAdminAuthenticated } from "@/lib/admin-session";
 import Vehicle from "@/models/Vehicle";
+import Booking from "@/models/Booking";
 
 const schema=z.object({
   registrationNumber:z.string().trim().min(4).max(20),
@@ -27,6 +28,6 @@ export async function PATCH(request:NextRequest,{params}:Context){
 export async function DELETE(_request:NextRequest,{params}:Context){
   if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});
   const {id}=await params;if(!mongoose.isValidObjectId(id))return NextResponse.json({message:"Invalid vehicle id"},{status:400});
-  try{await connectToDatabase();const vehicle=await Vehicle.findByIdAndDelete(id);if(!vehicle)return NextResponse.json({message:"Vehicle not found"},{status:404});return NextResponse.json({message:"Vehicle deleted"});}
+  try{await connectToDatabase();const activeBooking=await Booking.exists({vehicle:id,status:{$in:["confirmed","assigned","ongoing"]}});if(activeBooking)return NextResponse.json({message:"This vehicle is assigned to an active booking. Reassign or complete the trip before deleting it."},{status:409});const vehicle=await Vehicle.findByIdAndDelete(id);if(!vehicle)return NextResponse.json({message:"Vehicle not found"},{status:404});return NextResponse.json({message:"Vehicle deleted"});}
   catch{return NextResponse.json({message:"Could not delete vehicle"},{status:500});}
 }
