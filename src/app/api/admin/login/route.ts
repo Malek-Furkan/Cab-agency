@@ -16,10 +16,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ message: "Email and password are required." }, { status: 400 });
     }
     const { email, password } = body as { email: unknown; password: unknown };
-    const expectedEmail = process.env.ADMIN_EMAIL;
-    const passwordHash = process.env.ADMIN_PASSWORD_HASH;
-    if (!expectedEmail || !passwordHash || !process.env.AUTH_SECRET) {
-      return NextResponse.json({ message: "Configure ADMIN_EMAIL, ADMIN_PASSWORD_HASH and AUTH_SECRET on the server." }, { status: 503 });
+    const expectedEmail = process.env.ADMIN_EMAIL?.trim();
+    const passwordHash = process.env.ADMIN_PASSWORD_HASH?.trim();
+    if (!expectedEmail || !passwordHash || !process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
+      return NextResponse.json({ message: "Admin setup is incomplete. Run npm run setup:admin and restart the server." }, { status: 503 });
+    }
+    if (!/^\\$2[aby]\\$\\d{2}\\$/.test(passwordHash)) {
+      return NextResponse.json({ message: "ADMIN_PASSWORD_HASH is not a valid bcrypt hash. Run npm run setup:admin and restart the server." }, { status: 503 });
     }
     if (typeof email !== "string" || typeof password !== "string" || !safeEqual(email.trim().toLowerCase(), expectedEmail.trim().toLowerCase()) || !(await compare(password, passwordHash))) {
       return NextResponse.json({ message: "Incorrect email or password." }, { status: 401 });
