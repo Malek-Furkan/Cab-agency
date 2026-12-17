@@ -13,20 +13,13 @@ npm install
 cp .env.example .env.local
 ```
 
-Fill these values in `.env.local`:
+Set your real `MONGODB_URI` in `.env.local`. For local development only, add:
 
-- `MONGODB_URI`: your real MongoDB connection string.
-- `ADMIN_EMAIL`: the email you want to use for admin login.
-- `ADMIN_PASSWORD_HASH`: generate with `node -e "require('bcryptjs').hash('Choose-A-Strong-Password',12).then(console.log)"`.
-- `AUTH_SECRET`: generate with `openssl rand -base64 32`.
-
-Then run:
-
-```bash
-npm run dev
+```env
+ADMIN_DEV_BYPASS=true
 ```
 
-Open http://localhost:3000 for the public website and http://localhost:3000/admin/login for the admin login.
+Then run `npm run dev` and open http://localhost:3000/admin. The dashboard opens directly without a password in development. This bypass is explicitly disabled in production; production deployments must use the normal admin email, bcrypt password hash and AUTH_SECRET login flow. Do not deploy with password-free admin access.
 
 ## Insert realistic demo records
 
