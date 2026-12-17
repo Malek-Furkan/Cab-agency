@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BriefcaseBusiness, CarFront, Clock3, Plane, Route, Sparkles, Users, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, CarFront, Plane, Route, Sparkles, Users, MapPin, ShieldCheck } from "lucide-react";
 import { SiteHeader, SiteFooter, PageIntro } from "@/components/site-shell";
 
 const items=[[CarFront,"City rides","Quick, convenient point-to-point travel for errands, appointments and everyday plans.","01"],[Route,"Outstation travel","Plan comfortable intercity journeys with room to settle in and enjoy the road.","02"],[Plane,"Airport transfers","Make flight days easier with planned pickups and drop-offs.","03"],[BriefcaseBusiness,"Corporate travel","Practical transport options for business meetings, office visits and teams.","04"],[Users,"Family journeys","Choose a vehicle that gives your group and luggage a little more breathing room.","05"],[Sparkles,"Special occasions","Make celebrations, events and important days feel a little more special.","06"]];
