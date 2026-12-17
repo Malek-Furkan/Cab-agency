@@ -40,7 +40,7 @@ function askHidden(question: string): Promise<string> {
 
 function setEnvValue(source: string, key: string, value: string) {
   const line = key + "=" + value;
-  const pattern = new RegExp("^\s*#?\s*" + key + "\s*=.*$", "m");
+  const pattern = new RegExp("^\\s*#?\\s*" + key + "\\s*=.*$", "m");
   return pattern.test(source) ? source.replace(pattern, line) : source.trimEnd() + "\n" + line + "\n";
 }
 
