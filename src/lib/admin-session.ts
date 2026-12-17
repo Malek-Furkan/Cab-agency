@@ -28,6 +28,9 @@ export function isValidAdminToken(token?: string) {
 }
 
 export async function isAdminAuthenticated() {
+  // Password-free access is intentionally restricted to local development.
+  // Never enable this bypass in production deployments.
+  if (process.env.NODE_ENV === "development" && process.env.ADMIN_DEV_BYPASS === "true") return true;
   const jar = await cookies();
   return isValidAdminToken(jar.get(COOKIE_NAME)?.value);
 }
