@@ -9,7 +9,7 @@ const fleet = [
   {name:"Kia Carens",type:"FAMILY MUV",seats:"6 seats",fuel:"Diesel",rate:"₹18",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1000&q=85",tag:"Family pick"},
   {name:"Toyota Innova Crysta",type:"PREMIUM SUV",seats:"7 seats",fuel:"Diesel",rate:"₹21",image:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&q=85",tag:"Long-distance comfort"},
   {name:"Mercedes-Benz E-Class",type:"LUXURY",seats:"4 seats",fuel:"Diesel",rate:"₹35",image:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1000&q=85",tag:"Travel in style"},
-  {name:"Urban SUV",type:"SPACIOUS SUV",seats:"6 seats",fuel:"Petrol",rate:"₹19",image:"https://images.unsplash.com/photo-151 SUV".replace(" SUV",""),tag:"Extra luggage space"},
+  {name:"Urban SUV",type:"SPACIOUS SUV",seats:"6 seats",fuel:"Petrol",rate:"₹19",image:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1000&q=85",tag:"Extra luggage space"},
 ];
 
 export default function HomePage() {
