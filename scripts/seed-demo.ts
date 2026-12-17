@@ -12,7 +12,15 @@ const cars=[
  {registrationNumber:"GJ01CD5678",make:"Hyundai",model:"Aura",category:"sedan",seats:4,fuelType:"petrol",perKmRate:13,status:"available",imageUrl:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000&q=85"},
  {registrationNumber:"GJ01EF9012",make:"Kia",model:"Carens",category:"suv",seats:6,fuelType:"diesel",perKmRate:18,status:"assigned",imageUrl:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1000&q=85"},
  {registrationNumber:"GJ01GH3456",make:"Toyota",model:"Innova Crysta",category:"suv",seats:7,fuelType:"diesel",perKmRate:21,status:"available",imageUrl:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&q=85"},
- {registrationNumber:"GJ01JK7890",make:"Mercedes-Benz",model:"E-Class",category:"luxury",seats:4,fuelType:"diesel",perKmRate:35,status:"maintenance",imageUrl:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1000&q=85"}
+ {registrationNumber:"GJ01JK7890",make:"Mercedes-Benz",model:"E-Class",category:"luxury",seats:4,fuelType:"diesel",perKmRate:35,status:"maintenance",imageUrl:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1000&q=85"} ,
+ {registrationNumber:"GJ01LM1122",make:"Honda",model:"City",category:"sedan",seats:4,fuelType:"petrol",perKmRate:16,status:"available",imageUrl:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000&q=85"},
+ {registrationNumber:"GJ01MN2233",make:"Hyundai",model:"Verna",category:"sedan",seats:4,fuelType:"petrol",perKmRate:16,status:"available",imageUrl:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000&q=85"},
+ {registrationNumber:"GJ01OP3344",make:"Maruti Suzuki",model:"Ertiga",category:"suv",seats:6,fuelType:"cng",perKmRate:17,status:"available",imageUrl:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1000&q=85"},
+ {registrationNumber:"GJ01QR4455",make:"Toyota",model:"Innova Hycross",category:"suv",seats:7,fuelType:"hybrid",perKmRate:25,status:"available",imageUrl:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&q=85"},
+ {registrationNumber:"GJ01ST5566",make:"Mahindra",model:"XUV700",category:"suv",seats:6,fuelType:"diesel",perKmRate:24,status:"available",imageUrl:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000&q=85"},
+ {registrationNumber:"GJ01UV6677",make:"Tata",model:"Nexon",category:"suv",seats:5,fuelType:"petrol",perKmRate:15,status:"available",imageUrl:"https://images.unsplash.com/photo-1542362567-b07e54358753?w=1000&q=85"},
+ {registrationNumber:"GJ01WX7788",make:"Force",model:"Tempo Traveller",category:"tempo",seats:12,fuelType:"diesel",perKmRate:28,status:"available",imageUrl:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1000&q=85"},
+ {registrationNumber:"GJ01YZ8899",make:"Toyota",model:"Fortuner",category:"luxury",seats:6,fuelType:"diesel",perKmRate:32,status:"available",imageUrl:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1000&q=85"}
 ] as const;
 async function main(){
  if(!process.env.MONGODB_URI)throw new Error("Set MONGODB_URI in .env.local before running the seed script.");
@@ -42,7 +50,7 @@ async function main(){
  for(const trip of trips){const booking=await Booking.findOneAndUpdate({bookingReference:trip.bookingReference},{$set:trip as never},{upsert:true,new:true});if(trip.status==="completed")await Payment.updateOne({transactionReference:"DEMO-PAY-1004"},{$set:{booking:booking._id,amount:700,method:"upi",status:"paid",transactionReference:"DEMO-PAY-1004",paidAt:new Date(now-86400000)}},{upsert:true});}
  await Expense.updateOne({description:"Monthly vehicle servicing - demo"},{$set:{category:"maintenance",description:"Monthly vehicle servicing - demo",amount:4500,expenseDate:new Date(now-4*86400000),vehicle:vehicles[3]?._id}},{upsert:true});
  await Expense.updateOne({description:"Fuel expense - demo"},{$set:{category:"fuel",description:"Fuel expense - demo",amount:2800,expenseDate:new Date(now-2*86400000),vehicle:vehicles[0]?._id}},{upsert:true});
- console.log("Demo data seeded: 5 vehicles, 3 drivers, 4 customers, 4 bookings, 1 payment, 2 expenses.");
+ console.log("Demo data seeded: 13 vehicles, 3 drivers, 4 customers, 4 bookings, 1 payment, 2 expenses.");
  console.log("Demo driver password (for future driver auth): DemoDriver@123");
  await mongoose.disconnect();
 }
