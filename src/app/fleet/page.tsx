@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Users, Fuel, CarFront } from "lucide-react";
+import { ArrowLeft, ArrowRight, Users, Fuel } from "lucide-react";
 
 const cars = [
   ["Maruti Suzuki","Swift Dzire","Sedan","4","CNG / Petrol","₹12/km","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&q=85","City favourite"],
