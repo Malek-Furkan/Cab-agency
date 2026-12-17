@@ -1,9 +1,10 @@
-import {NextResponse} from "next/server";
+import {NextRequest,NextResponse} from "next/server";
+import {hash} from "bcryptjs";
+import {z} from "zod";
 import {connectToDatabase} from "@/lib/mongodb";
 import {isAdminAuthenticated} from "@/lib/admin-session";
 import User from "@/models/User";
-export async function GET(){
- if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});
- try{await connectToDatabase();const people=await User.find({role:{$in:["driver","customer","staff"]}}).select("name email phone role isActive createdAt").sort({createdAt:-1}).lean();return NextResponse.json({people});}
- catch{return NextResponse.json({message:"Could not load people"},{status:503});}
-}
+import Booking from "@/models/Booking";
+const personSchema=z.object({name:z.string().trim().min(2).max(100),email:z.string().trim().email(),phone:z.string().trim().min(8).max(20),role:z.enum(["driver","staff","admin"]),password:z.string().min(10).max(100),licenseNumber:z.string().optional(),licenseExpiry:z.coerce.date().optional(),address:z.string().max(300).optional(),emergencyContact:z.string().max(30).optional()});
+export async function GET(){if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});try{await connectToDatabase();const people=await User.find({role:{$in:["driver","customer","staff","admin"]}}).select("name email phone role isActive createdAt driverProfile").sort({createdAt:-1}).lean();const customers=await Booking.aggregate([{$group:{_id:"$customerPhone",name:{$last:"$customerName"},email:{$last:"$customerEmail"},phone:{$last:"$customerPhone"},bookings:{$sum:1},lastBooking:{$max:"$createdAt"},spent:{$sum:{$ifNull:["$finalFare",0]}}}},{$sort:{lastBooking:-1}}]);return NextResponse.json({people,customers});}catch{return NextResponse.json({message:"Could not load people"},{status:503});}}
+export async function POST(request:NextRequest){if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});const p=personSchema.safeParse(await request.json());if(!p.success)return NextResponse.json({message:"Invalid profile details",errors:p.error.flatten().fieldErrors},{status:400});try{await connectToDatabase();const d=p.data;const user=await User.create({name:d.name,email:d.email.toLowerCase(),phone:d.phone,role:d.role,passwordHash:await hash(d.password,12),isActive:true,driverProfile:d.role==="driver"?{licenseNumber:d.licenseNumber,licenseExpiry:d.licenseExpiry,address:d.address,emergencyContact:d.emergencyContact}:undefined});return NextResponse.json({person:{id:user._id,name:user.name,email:user.email,role:user.role}},{status:201});}catch(e){const duplicate=!!e&&typeof e==="object"&&"code" in e&&e.code===11000;return NextResponse.json({message:duplicate?"Email already exists":"Could not create profile"},{status:duplicate?409:500});}}
