@@ -6,7 +6,7 @@ import { CarFront, Menu, X, Phone, ArrowRight } from "lucide-react";
 
 const links = [
   ["/", "Home"], ["/services", "Services"], ["/fleet", "Our Fleet"],
-  ["/gallery", "Gallery"], ["/about", "About Us"], ["/testimonials", "Reviews"],
+  ["/gallery", "Gallery"], ["/about", "About Us"], ["/testimonials", "Reviews"], ["/booking", "Book a ride"],
 ];
 
 export function SiteHeader() {
