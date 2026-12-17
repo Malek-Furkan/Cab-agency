@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Clock3, MapPin, Route, UserRound, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Clock3, MapPin, Route, Users } from "lucide-react";
 import { fleetVehicles } from "@/lib/fleet-data";
 const field="w-full rounded-xl border border-white/10 bg-[#080f1b] px-4 py-3.5 text-sm text-white outline-none placeholder:text-slate-600 focus:border-amber-400/60";
 function BookingForm(){const params=useSearchParams();const selected=useMemo(()=>fleetVehicles.find(v=>v.slug===params.get("vehicle")),[params]);const [step,setStep]=useState(1);const [tripType,setTripType]=useState("one-way");const [name,setName]=useState("");const [phone,setPhone]=useState("");const [email,setEmail]=useState("");const [pickup,setPickup]=useState("");const [drop,setDrop]=useState("");const [date,setDate]=useState("");const [time,setTime]=useState("09:00");const [returnDate,setReturnDate]=useState("");const [passengers,setPassengers]=useState("1");const [notes,setNotes]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [confirmation,setConfirmation]=useState<{reference:string;status:string}|null>(null);const minDate=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
