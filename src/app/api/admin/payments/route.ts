@@ -1,9 +1,10 @@
-import {NextResponse} from "next/server";
+import {NextRequest,NextResponse} from "next/server";
+import {z} from "zod";
+import mongoose from "mongoose";
 import {connectToDatabase} from "@/lib/mongodb";
 import {isAdminAuthenticated} from "@/lib/admin-session";
 import Payment from "@/models/Payment";
-export async function GET(){
- if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});
- try{await connectToDatabase();const payments=await Payment.find().populate("booking","bookingReference customerName").sort({createdAt:-1}).limit(250).lean();return NextResponse.json({payments});}
- catch{return NextResponse.json({message:"Could not load payments"},{status:503});}
-}
+import Booking from "@/models/Booking";
+const schema=z.object({bookingId:z.string(),amount:z.coerce.number().positive(),method:z.enum(["cash","upi","card","bank-transfer","online"]),status:z.enum(["pending","paid","failed","refunded"]).default("paid"),transactionReference:z.string().max(100).optional()});
+export async function GET(){if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});try{await connectToDatabase();const payments=await Payment.find().populate("booking","bookingReference customerName").sort({createdAt:-1}).limit(500).lean();return NextResponse.json({payments});}catch{return NextResponse.json({message:"Could not load payments"},{status:503});}}
+export async function POST(request:NextRequest){if(!(await isAdminAuthenticated()))return NextResponse.json({message:"Unauthorized"},{status:401});const p=schema.safeParse(await request.json());if(!p.success||!mongoose.isValidObjectId(p.data?.bookingId||""))return NextResponse.json({message:"Invalid payment details"},{status:400});try{await connectToDatabase();const booking=await Booking.findById(p.data.bookingId);if(!booking)return NextResponse.json({message:"Booking not found"},{status:404});const payment=await Payment.create({booking:booking._id,amount:p.data.amount,method:p.data.method,status:p.data.status,transactionReference:p.data.transactionReference,paidAt:p.data.status==="paid"?new Date():undefined});const paid=await Payment.aggregate([{$match:{booking:booking._id,status:"paid"}},{$group:{_id:null,total:{$sum:"$amount"}}}]);booking.paymentStatus=paid[0]?.total>=((booking.finalFare||booking.estimatedFare)||Infinity)?"paid":paid[0]?.total>0?"partial":"unpaid";await booking.save();return NextResponse.json({payment},{status:201});}catch{return NextResponse.json({message:"Could not record payment"},{status:500});}}
