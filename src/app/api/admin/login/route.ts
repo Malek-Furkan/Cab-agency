@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     if (!expectedEmail || !passwordHash || !process.env.AUTH_SECRET || process.env.AUTH_SECRET.length < 32) {
       return NextResponse.json({ message: "Admin setup is incomplete. Run npm run setup:admin and restart the server." }, { status: 503 });
     }
-    if (!/^\\$2[aby]\\$\\d{2}\\$/.test(passwordHash)) {
+    if (!/^\$2[aby]\$\d{2}\$/.test(passwordHash)) {
       return NextResponse.json({ message: "ADMIN_PASSWORD_HASH is not a valid bcrypt hash. Run npm run setup:admin and restart the server." }, { status: 503 });
     }
     if (typeof email !== "string" || typeof password !== "string" || !safeEqual(email.trim().toLowerCase(), expectedEmail.trim().toLowerCase()) || !(await compare(password, passwordHash))) {
